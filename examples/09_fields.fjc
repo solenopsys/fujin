@@ -1,0 +1,14 @@
+import { Point } from "./02_simple_type.fjc"
+
+type Offset = { point: Point, delta: i32[2] }
+
+function translate(point: Point, delta: i32[2]): Point {
+    const x = point.x + delta[0]
+    const y = point.y + delta[1]
+    return { x: x, y: y }
+}
+
+export function process(msg: Offset) {
+    const moved = translate(msg.point, msg.delta)
+    emit(sender(), moved)
+}

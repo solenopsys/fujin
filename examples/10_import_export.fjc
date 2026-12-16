@@ -1,0 +1,11 @@
+import { User, hasEmail } from "./02_simple_type.fjc"
+
+type ContactStatus = { userId: u64, emailPresent: bool }
+
+export function process(msg: User) {
+    const reply: ContactStatus = {
+        userId: msg.id,
+        emailPresent: hasEmail(msg)
+    }
+    emit(sender(), reply)
+}

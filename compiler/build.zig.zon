@@ -1,0 +1,20 @@
+.{
+    .name = .compiler,
+    .version = "0.1.0",
+    .fingerprint = 0xaa62bd49bcb9a73e,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .ast = .{
+            .path = "../ast",
+        },
+        .revolution_abi = .{
+            .path = "../../../libs/revolution-abi",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "README.md",
+    },
+}

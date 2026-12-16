@@ -1,0 +1,24 @@
+type Quote = {
+    id: u64
+    amount: u128
+}
+
+type Price = {
+    id: u64
+    fee: u128
+    net: u128
+}
+
+function feeFor(amount: u128): u128 {
+    return amount / 1000
+}
+
+export function process(msg: Quote) {
+    const fee = feeFor(msg.amount)
+    const reply: Price = {
+        id: msg.id,
+        fee: fee,
+        net: msg.amount - fee
+    }
+    emit(sender(), reply)
+}

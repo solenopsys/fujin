@@ -1,0 +1,18 @@
+type Task = { kind: "pending", id: u64 }
+          | { kind: "running", id: u64, started: u64 }
+          | { kind: "done", id: u64, result: i32 }
+
+type Result = { value: i32 | null }
+
+function resultOf(task: Task): i32 | null {
+    match (task.kind) {
+        "pending" => { return null }
+        "running" => { return null }
+        "done" => { return task.result }
+    }
+}
+
+export function process(msg: Task) {
+    const reply: Result = { value: resultOf(msg) }
+    emit(sender(), reply)
+}

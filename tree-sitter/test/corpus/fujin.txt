@@ -1,0 +1,137 @@
+==================
+Quote contract
+==================
+
+type Quote = {
+    id: u64
+    amount: u128
+}
+
+function feeFor(amount: u128): u128 {
+    return amount / 1000
+}
+
+export function process(msg: Quote) {
+    const fee = feeFor(msg.amount)
+    emit(sender(), { id: msg.id, fee: fee })
+}
+
+---
+
+(source_file
+  (type_declaration
+    name: (type_identifier)
+    value: (record_type
+      (type_field
+        name: (field_identifier)
+        type: (primitive_type))
+      (type_field
+        name: (field_identifier)
+        type: (primitive_type))))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (primitive_type)))
+    return_type: (primitive_type)
+    body: (block
+      (return_statement
+        value: (binary_expression
+          left: (identifier)
+          right: (integer_literal)))))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier)))
+    body: (block
+      (variable_declaration
+        name: (identifier)
+        value: (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (field_expression
+              object: (identifier)
+              field: (field_identifier)))))
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (call_expression
+              function: (identifier)
+              arguments: (argument_list))
+            (record_literal
+              (record_field_initializer
+                name: (field_identifier)
+                value: (field_expression
+                  object: (identifier)
+                  field: (field_identifier)))
+              (record_field_initializer
+                name: (field_identifier)
+                value: (identifier)))))))))
+
+==================
+Tagged union and match
+==================
+
+type Task = { kind: "pending", id: u64 }
+          | { kind: "done", id: u64, result: i32 }
+
+function resultOf(task: Task): i32 | null {
+    match (task.kind) {
+        "pending" => { return null }
+        "done" => { return task.result }
+    }
+}
+
+---
+
+(source_file
+  (type_declaration
+    name: (type_identifier)
+    value: (union_type
+      (record_type
+        (type_field
+          name: (field_identifier)
+          type: (string_literal))
+        (type_field
+          name: (field_identifier)
+          type: (primitive_type)))
+      (record_type
+        (type_field
+          name: (field_identifier)
+          type: (string_literal))
+        (type_field
+          name: (field_identifier)
+          type: (primitive_type))
+        (type_field
+          name: (field_identifier)
+          type: (primitive_type)))))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        name: (identifier)
+        type: (type_identifier)))
+    return_type: (union_type
+      (primitive_type)
+      (null_type))
+    body: (block
+      (match_statement
+        subject: (field_expression
+          object: (identifier)
+          field: (field_identifier))
+        (match_arm
+          tag: (string_literal)
+          body: (block
+            (return_statement
+              value: (null_literal))))
+        (match_arm
+          tag: (string_literal)
+          body: (block
+            (return_statement
+              value: (field_expression
+                object: (identifier)
+                field: (field_identifier)))))))))

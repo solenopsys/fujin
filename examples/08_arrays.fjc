@@ -1,0 +1,24 @@
+type Items = { values: i32[4], count: u32 }
+type Summary = { length: u32, last: i32 | null, firstTwo: i32[2] }
+
+function summarize(items: Items): Summary {
+    if (items.count > items.values.length) {
+        reject(1)
+    }
+    let last: i32 | null = null
+    if (items.count > 0) {
+        last = items.values[items.count - 1]
+    }
+    let prefix: i32[2] = [0, 0]
+    for (i in 0..2) {
+        if (i < items.count) {
+            prefix[i] = items.values[i]
+        }
+    }
+    return { length: items.count, last: last, firstTwo: prefix }
+}
+
+export function process(msg: Items) {
+    const reply = summarize(msg)
+    emit(sender(), reply)
+}

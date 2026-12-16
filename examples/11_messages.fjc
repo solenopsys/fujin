@@ -1,0 +1,25 @@
+type Command = { kind: "approve", proposalId: u64 }
+             | { kind: "decline", proposalId: u64 }
+
+type Decision = {
+    proposalId: u64
+    voter: Address
+    approved: bool
+}
+
+function decide(command: Command, voter: Address): Decision {
+    match (command.kind) {
+        "approve" => {
+            return { proposalId: command.proposalId, voter: voter, approved: true }
+        }
+        "decline" => {
+            return { proposalId: command.proposalId, voter: voter, approved: false }
+        }
+    }
+}
+
+export function process(msg: Command) {
+    const decision = decide(msg, sender())
+    log(decision)
+    emit(sender(), decision)
+}

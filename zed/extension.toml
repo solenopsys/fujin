@@ -1,0 +1,25 @@
+id = "fujin"
+name = "Fujin"
+version = "0.1.0"
+schema_version = 1
+description = "Syntax highlighting and language support for Fujin (.fjc) smart contracts"
+repository = "https://github.com/solenopsys/fujin"
+authors = ["Fujin"]
+themes = []
+icon_themes = []
+languages = ["languages/fujin"]
+capabilities = []
+
+[lib]
+
+[grammars.fujin]
+repository = "https://github.com/solenopsys/fujin"
+rev = "0000000000000000000000000000000000000000"
+
+[language_servers]
+
+[context_servers]
+
+[slash_commands]
+
+[indexed_docs_providers]

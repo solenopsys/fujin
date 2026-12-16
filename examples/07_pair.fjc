@@ -1,0 +1,14 @@
+type AmountPair = { left: u128, right: u128 }
+type AmountBox = { value: u128 }
+
+function smaller(pair: AmountPair): u128 {
+    if (pair.left < pair.right) {
+        return pair.left
+    }
+    return pair.right
+}
+
+export function process(msg: AmountPair) {
+    const reply: AmountBox = { value: smaller(msg) }
+    emit(sender(), reply)
+}

@@ -1,0 +1,24 @@
+type Request = { id: u64 }
+
+type Values = {
+    id: u64
+    delta: i32
+    priceCents: u128
+    active: bool
+    name: string[16]
+}
+
+export function process(msg: Request) {
+    const delta: i32 = -42
+    const priceCents: u128 = 314
+    const active = true
+    const name: string[16] = "test"
+    const reply: Values = {
+        id: msg.id,
+        delta: delta,
+        priceCents: priceCents,
+        active: active,
+        name: name
+    }
+    emit(sender(), reply)
+}

@@ -1,0 +1,14 @@
+export type Point = {
+    x: i32
+    y: i32
+}
+
+export type User = {
+    id: u64
+    name: string[64]
+    email: string[128] | null
+}
+
+export function hasEmail(user: User): bool {
+    return user.email != null
+}

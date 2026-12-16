@@ -1,0 +1,18 @@
+type Batch = { items: i32[8], count: u32 }
+type Sum = { total: i64 }
+
+function sum(items: i32[8], count: u32): i64 {
+    if (count > items.length) {
+        reject(1)
+    }
+    let total: i64 = 0
+    for (i in 0..count) {
+        total += i64(items[i])
+    }
+    return total
+}
+
+export function process(msg: Batch) {
+    const reply: Sum = { total: sum(msg.items, msg.count) }
+    emit(sender(), reply)
+}

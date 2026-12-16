@@ -1,19 +1,19 @@
-# fujin-ast
+# ast
 
-Изолированный Zig-модуль лексера, плоского AST (Data-Oriented, в стиле `std.zig.Ast`) и парсера для языка смарт-контрактов Fujin (`.fjc`).
+Zero-dependency Zig 0.17 lexer, flat Data-Oriented AST (`std.zig.Ast` style), and parser for the Fujin (`.fjc`) smart-contract language.
 
-## Возможности
+## Features
 
-- **Zero-dependency**: чистый Zig 0.17 без C-зависимостей и без `f64` в лексере.
-- **Data-Oriented AST**: плоские буферы `MultiArrayList(Token)`, `MultiArrayList(Node)` и `extra_data: []u32` с типизированными индексами `NodeIndex` / `TokenIndex` — предсказуемая память и быстрая интеграция с последующими проходами (имена, типы, эффекты, границы, LLVM IR).
-- **Полное покрытие синтаксиса новой спецификации Fujin**:
+- **Zero dependencies**: pure Zig 0.17 with no C dependencies and no `f64` number parsing in the lexer.
+- **Data-Oriented AST**: flat `MultiArrayList(Token)`, `MultiArrayList(Node)`, and `extra_data: []u32` buffers with typed `NodeIndex` / `TokenIndex` handles for predictable memory usage and fast downstream passes (name resolution, type checking, effects, bounds, LLVM IR).
+- **Full Fujin `.fjc` syntax coverage**:
   - `import { ... } from "..."`, `export`, `type`, `function`
-  - Примитивы, массивы `T[N]`, строки `string[N]`, записи `{ ... }`, размеченные суммы `{ kind: "..." } | ...`, `T | null`
+  - Primitives, fixed arrays `T[N]`, bounded UTF-8 strings `string[N]`, records `{ ... }`, tagged unions `{ kind: "..." } | ...`, and `T | null`
   - `const` / `let`, `if` / `else`, `match (x.kind) { "tag" => { ... } }`, `for (i in lo..hi)`, `break`, `continue`, `return`, `=`, `+=`, `-=`
-  - Pratt-парсер выражений с точными приоритетами из `docs/lang/values.md` и явным запретом цепочек сравнений (`a < b < c`)
-  - Ограничение глубины вложенности и структурированные диагностики без паник
+  - Pratt expression parser with exact operator precedence and explicit rejection of chained comparisons (`a < b < c`)
+  - Bounded nesting depth and structured diagnostics without panics
 
-## Запуск тестов
+## Running Tests
 
 ```bash
 zig build test

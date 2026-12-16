@@ -1,21 +1,19 @@
-# Примеры Fujin
+# Fujin Examples
 
-Каждый контракт собирается отдельно. Обычные функции принимают несколько аргументов и возвращают значения через `return`. Единственный внешний вход контракта — `export function process(msg: T)`. Вызов `emit(sender(), reply)` добавляет ответ в исходящие сообщения транзакции. Библиотека экспортирует типы и функции без собственной точки входа.
+Each contract is compiled independently. Regular functions take multiple arguments and return values via `return`. The single external entry point of a contract is `export function process(msg: T)`. Calling `emit(sender(), reply)` appends a typed response to the transaction's outgoing messages. Library modules export types and functions without an entry point.
 
-| Файл | Что проверить |
+| File | What to verify |
 | --- | --- |
-| [01 · Примитивы](01_primitives.fjc) | Ответ сохраняет id. Цена 3,14 представлена числом 314 в сотых долях. |
-| [02 · Общие типы](02_simple_type.fjc) | Библиотека для 09 и 10. Отсутствующий email кодируется как null. |
-| [03 · Сложение](03_add.fjc) | 20 и 22 дают 42. Максимум i32 плюс 1 вызывает отказ без ответа. |
-| [04 · Комиссия](04_quote.fjc) | Для суммы 2501 комиссия равна 2, остаток равен 2499. [Контрольные байты](../docs/lang/determinism.md). |
-| [05 · Цикл](05_for.fjc) | Для первых трёх элементов 7, −2 и 4 сумма равна 9. При count = 9 вызов отклоняется. |
-| [06 · Варианты задачи](06_union.fjc) | Для незавершённой задачи возвращается null. Завершённая задача с результатом 0 сохраняет ноль. |
-| [07 · Пара значений](07_pair.fjc) | Конкретные типы для сумм. Из 30 и 12 выбирается 12. |
-| [08 · Массивы](08_arrays.fjc) | Для count = 0 результат содержит null и [0, 0]. При count = 1 второй элемент префикса равен нулю. |
-| [09 · Поля и индексы](09_fields.fjc) | Точка (2, 5) со смещением [3, −1] переходит в (5, 4). |
-| [10 · Импорт](10_import_export.fjc) | Проверка наличия email выполняется локально. Строка нулевой длины отличается от null. |
-| [11 · Команды и события](11_messages.fjc) | Два варианта команды проходят через одну функцию. Идентификатор участника берётся из контекста. |
+| [01 · Primitives](01_primitives.fjc) | Reply preserves `id`. Price `3.14` is represented as `314` in hundredths. |
+| [02 · Shared Types](02_simple_type.fjc) | Library module imported by 09 and 10. Missing `email` is encoded as `null`. |
+| [03 · Addition](03_add.fjc) | `20` and `22` yield `42`. `MAX_I32 + 1` rejects without emitting a reply. |
+| [04 · Quote Fee](04_quote.fjc) | For `amount = 2501`, `fee = 2` and `net = 2499`. |
+| [05 · Bounded Loop](05_for.fjc) | For the first three items `7`, `-2`, and `4`, the sum is `9`. `count = 9` is rejected. |
+| [06 · Tagged Union](06_union.fjc) | Unfinished task returns `null`. Finished task with `result = 0` preserves zero. |
+| [07 · Value Pair](07_pair.fjc) | Concrete types for amounts. Between `30` and `12`, selects `12`. |
+| [08 · Arrays](08_arrays.fjc) | For `count = 0`, result contains `null` and `[0, 0]`. For `count = 1`, the second prefix element is zero. |
+| [09 · Fields & Indexing](09_fields.fjc) | Point `(2, 5)` shifted by `[3, -1]` becomes `(5, 4)`. |
+| [10 · Import & Export](10_import_export.fjc) | Email presence check runs locally. An empty string `""` is distinct from `null`. |
+| [11 · Commands & Events](11_messages.fjc) | Two command variants routed through one function. Voter identity is taken from `sender()`. |
 
-В 11 интерфейс пользователя остаётся за пределами контракта. Пример фиксирует заявление отправителя в журнале и отправляет ему подтверждение. Подсчёт голосов, проверка права участия и защита от повторного голосования здесь не реализованы.
-
-Это примеры [проекта языка](../docs/lang/README.md). Для выполнения понадобятся компилятор, профиль сети с привязками схем и адаптер Evolution.
+In `11_messages.fjc`, the user interface stays outside the contract. The sample records the sender's statement via `log` and emits a confirmation back to `sender()`. Vote tallying, eligibility checks, and double-voting protection are intentionally omitted.
